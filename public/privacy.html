@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Privacy Policy — SymptoRoute</title>
+<meta name="description" content="How SymptoRoute collects, uses and protects your information.">
+<script>
+/* Follow the app's theme (next-themes stores "light" | "dark" | "system" in
+   localStorage under "theme") so this static page never blinds a dark-mode
+   user. Blocking script in <head> = no light flash before paint. */
+(function () {
+  try {
+    var t = localStorage.getItem("theme");
+    if (t === "dark" || (t !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches))
+      document.documentElement.classList.add("dark");
+  } catch (e) {}
+})();
+window.addEventListener("storage", function (e) {
+  if (e.key !== "theme") return;
+  try {
+    var t = localStorage.getItem("theme");
+    var dark = t === "dark" || (t !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.classList.toggle("dark", dark);
+  } catch (err) {}
+});
+</script>
+<style>
+  :root { --teal:#0d9488; --teal-dark:#0f766e; --accent:#0f766e; --ink:#1c1917; --muted:#57534e; --bg:#fafaf9; --card:#ffffff; --line:#e7e5e4; --tag-bg:#ccfbf1; }
+  html.dark { --accent:#2dd4bf; --ink:#f5f5f4; --muted:#a8a29e; --bg:#0c0a09; --card:#1c1917; --line:#292524; --tag-bg:#134e4a; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; color:var(--ink); background:var(--bg); line-height:1.65; }
+  .topbar { position:sticky; top:0; z-index:10; display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.7rem 1.25rem; background:rgba(255,255,255,.88); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+  html.dark .topbar { background:rgba(28,25,23,.88); }
+  .topbar a.back { color:var(--accent); text-decoration:none; font-weight:700; font-size:.88rem; white-space:nowrap; }
+  .topbar a.back:hover { text-decoration:underline; }
+  .topbar .crumb { font-size:.8rem; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  header { background:linear-gradient(135deg,#0f766e,#0d9488); color:#fff; padding:2.5rem 1.25rem; }
+  header .wrap { max-width:52rem; margin:0 auto; }
+  h1 { font-size:1.75rem; font-weight:800; letter-spacing:-.02em; }
+  header p { margin-top:.35rem; opacity:.92; font-size:.9rem; }
+  main { max-width:52rem; margin:0 auto; padding:2rem 1.25rem 3.5rem; }
+  h2 { font-size:1.05rem; font-weight:700; margin:1.75rem 0 .5rem; color:var(--accent); }
+  p, li { font-size:.92rem; color:var(--muted); }
+  strong { color:var(--ink); }
+  ul { padding-left:1.25rem; margin:.4rem 0; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:.85rem; padding:1.1rem 1.25rem; margin-top:1.25rem; }
+  .tag { display:inline-block; background:var(--tag-bg); color:var(--accent); font-size:.72rem; font-weight:700; border-radius:999px; padding:.15rem .6rem; margin-bottom:.5rem; letter-spacing:.04em; }
+  footer { border-top:1px solid var(--line); padding:1.25rem; text-align:center; font-size:.8rem; color:var(--muted); background:var(--card); }
+  footer a { color:var(--accent); text-decoration:none; }
+  footer a:hover { text-decoration:underline; }
+</style>
+</head>
+<body>
+<nav class="topbar" aria-label="Page navigation">
+  <a class="back" href="/">&#8592; Back to SymptoRoute</a>
+  <span class="crumb">Privacy Policy</span>
+</nav>
+<header>
+  <div class="wrap">
+    <h1>Privacy Policy</h1>
+    <p>SymptoRoute · Last updated: 23 November 2026</p>
+  </div>
+</header>
+<main>
+  <div class="card">
+    <span class="tag">ACADEMIC DEMO PROJECT</span>
+    <p>SymptoRoute is an academic demonstration application for AI-assisted symptom routing and doctor-appointment booking. This policy explains, in plain language, what information the application handles and how.</p>
+  </div>
+
+  <h2>1. Information we collect</h2>
+  <ul>
+    <li><strong>Account details:</strong> your name, e-mail address and a securely hashed password (we never store your password in readable form).</li>
+    <li><strong>Appointment details:</strong> the doctor, date and time slot you book.</li>
+    <li><strong>Symptom-checker input:</strong> the symptom text you type, and the analysis produced from it, so the conversation history can be shown to you.</li>
+    <li><strong>One-time passcodes (OTP):</strong> if you request an e-mail verification code, the code is sent to your address and stored only briefly for verification.</li>
+  </ul>
+
+  <h2>2. How we use information</h2>
+  <ul>
+    <li>To create and authenticate your account.</li>
+    <li>To show your bookings and symptom-check history to you.</li>
+    <li>To route you to an appropriate specialist in the demo catalogue.</li>
+  </ul>
+
+  <h2>3. What we do NOT do</h2>
+  <ul>
+    <li>We do <strong>not</strong> sell, rent or trade your personal information.</li>
+    <li>We do <strong>not</strong> run third-party advertising or tracking analytics.</li>
+    <li>We do <strong>not</strong> share your data with external AI services — the symptom analysis runs on a local, in-process machine-learning model.</li>
+    <li>We do <strong>not</strong> use your input to train models on other platforms.</li>
+  </ul>
+
+  <h2>4. Data storage and security</h2>
+  <p>Data is stored in the application database on the hosting platform. Passwords are hashed with a salted scrypt scheme; session tokens are random and expire. As this is a demonstration project, please do not enter real medical records or sensitive identification documents.</p>
+
+  <h2>5. Data retention and removal</h2>
+  <p>Account and appointment data are kept until you ask us to remove them or the demonstration ends. To request deletion of your account and associated data, contact us at <strong>support@symptoroute.dev</strong>.</p>
+
+  <h2>6. The Digital Personal Data Protection (DPDP) Act, 2023</h2>
+  <p>To the extent this demonstration processes personal data, we act as the <strong>data fiduciary</strong> for that data and follow the DPDP Act, 2023 on a best-effort basis:</p>
+  <ul>
+    <li><strong>Purpose limitation:</strong> your data is processed only for the purposes listed in sections 1–2 above — account management, your bookings and your symptom-check history. It is never repurposed.</li>
+    <li><strong>Consent:</strong> accounts, bookings and saved conversations are created only on your explicit request. You may withdraw consent at any time by requesting deletion of your data.</li>
+    <li><strong>Data minimisation:</strong> we collect only what the demo features need — no phone numbers, addresses, identity documents or payment details are stored in the demonstration database.</li>
+    <li><strong>Your rights:</strong> you can access and correct your profile from the "My Profile" section, and request erasure of your data by writing to us.</li>
+    <li><strong>Security safeguards:</strong> as described in section 4 — salted password hashing, expiring session tokens, no third-party trackers.</li>
+  </ul>
+
+  <h2>7. Grievance Officer</h2>
+  <p>For any privacy concern, data-access request or complaint under the DPDP Act, 2023, you can reach our Grievance Officer:</p>
+  <div class="card">
+    <p><strong>Grievance Officer — SymptoRoute Project Lab</strong><br>
+    Naini, Prayagraj 211010, Uttar Pradesh, India<br>
+    E-mail: <strong>support@symptoroute.dev</strong></p>
+    <p style="margin-top:.5rem">Complaints are <strong>acknowledged within 7 days</strong> and resolved within <strong>30 days</strong> of receipt. If a concern cannot be resolved to your satisfaction, you are free to escalate it through the statutory remedies available to you under Indian law.</p>
+  </div>
+
+  <h2>8. Medical disclaimer</h2>
+  <p>SymptoRoute is <strong>not</strong> a medical device and does not provide diagnoses. The AI symptom checker only suggests a specialist to consult. In an emergency, call 108 or 112 (India) immediately.</p>
+
+  <h2>9. Children</h2>
+  <p>The service is not directed at children under 13, and we do not knowingly collect their data.</p>
+
+  <h2>10. Changes to this policy</h2>
+  <p>If this policy changes, the updated version will be published on this page with a new "last updated" date.</p>
+
+  <h2>11. Contact</h2>
+  <p>SymptoRoute Project Lab, Naini, Prayagraj 211010, Uttar Pradesh, India · support@symptoroute.dev</p>
+</main>
+<footer>
+  <a href="/">← Back to SymptoRoute</a> · <a href="/terms">Terms of Service</a> · <a href="/refund-policy">Refund &amp; Cancellation Policy</a>
+</footer>
+</body>
+</html>

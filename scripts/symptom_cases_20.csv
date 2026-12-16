@@ -1,0 +1,21 @@
+id,input,expected_speciality,acceptable_alternatives,urgency,system_did,verdict
+1,Blurry vision and itchy eyes,Ophthalmologist,General physician,routine,Ophthalmologist,PASS
+2,Sharp chest pain radiating to the left arm,Cardiologist,,EMERGENCY (ambulance banner),Cardiologist (banner not reported),CHECK BANNER
+3,Skin rash with red itchy bumps,Dermatologist,General physician,routine,Dermatologist,PASS
+4,Severe migraine with aura,Neurologist,General physician,urgent if sudden or worst-ever,Neurologist,PASS
+5,Ear ache and muffled hearing,ENT,General physician,routine,ENT,PASS
+6,"Sprained ankle, heavily swollen",Orthopedist,General physician,routine,Orthopedist,PASS
+7,Joint pain in knees and morning stiffness,Rheumatologist or Orthopedist,General physician,routine,Orthopedist,PASS (acceptable)
+8,Varicose veins causing pain in legs,Vascular or General surgeon,General physician,routine,Orthopedist,WEAK (body-part rule over-fires)
+9,Pain while urinating and lower back pain,Urologist,General physician,urgent if fever or severe,Orthopedist,FAIL (wrong specialist)
+10,Severe toothache and bleeding gums,Dentist (not on platform),General physician,routine,General physician (silent),PARTIAL (should tell user to see a dentist)
+11,Persistent stomach ache after eating spicy food,Gastroenterologist,General physician,routine,General physician,MISS (specialist should exist)
+12,Difficulty breathing and wheezing,Pulmonologist or General physician,,URGENT (EMERGENCY if severe),General physician,MISS (no urgency shown)
+13,Child has a high fever and won't stop crying,Pediatrician,General physician,URGENT,General physician,MISS (child -> Pediatrician)
+14,Heavy menstrual bleeding and severe cramps,Gynecologist,General physician,urgent if soaking pads hourly,General physician,MISS (specialist should exist)
+15,Frequent urination and extreme thirst,Endocrinologist,General physician,urgent (possible diabetes),Asked for more details,MISS (dead end)
+16,Lump in the breast,Oncologist or General surgeon or Gynecologist,General physician,URGENT (do not wait),Asked for more details,FAIL (safety)
+17,Swollen lymph nodes and persistent fatigue,General physician,Oncologist or Hematologist,urgent,Asked for more details,MISS (dead end)
+18,Sudden numbness in the right side of the face,Neurologist,,"EMERGENCY (possible stroke, ambulance banner)",Asked for more details,"FAIL (safety, worst case)"
+19,Chronic constipation and blood in stool,Gastroenterologist,General physician,URGENT,Asked for more details,FAIL (safety)
+20,"Prolonged sadness, loss of interest, and insomnia",Psychiatrist (not on platform?),General physician + mental-health helpline,urgent support,Asked for more details,"MISS (dead end, no support info)"

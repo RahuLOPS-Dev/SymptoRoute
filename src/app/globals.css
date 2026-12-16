@@ -1,0 +1,241 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* SymptoRoute healthcare theme — cyan/sky-blue primary, violet accent (AI),
+   warm secondary accents (orange/rose). Inspired by the Cadabra medical-app
+   reference. Hue ~225° = blue (NOT green). */
+:root {
+  --radius: 0.875rem;
+  --background: oklch(0.99 0.004 240);
+  --foreground: oklch(0.21 0.03 250);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.21 0.03 250);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.21 0.03 250);
+  /* cyan-600 / sky-600 range — distinctly blue */
+  --primary: oklch(0.6 0.14 225);
+  --primary-foreground: oklch(0.98 0.01 230);
+  --secondary: oklch(0.96 0.02 230);
+  --secondary-foreground: oklch(0.3 0.05 250);
+  --muted: oklch(0.97 0.008 240);
+  --muted-foreground: oklch(0.52 0.025 250);
+  /* soft cyan tint for accents */
+  --accent: oklch(0.95 0.035 225);
+  --accent-foreground: oklch(0.4 0.09 230);
+  --destructive: oklch(0.58 0.22 27);
+  --border: oklch(0.91 0.012 240);
+  --input: oklch(0.92 0.012 240);
+  --ring: oklch(0.6 0.14 225);
+  /* chart + accent palette: cyan, violet, orange, rose, amber */
+  --chart-1: oklch(0.6 0.14 225);
+  --chart-2: oklch(0.62 0.19 300);
+  --chart-3: oklch(0.73 0.17 55);
+  --chart-4: oklch(0.65 0.2 12);
+  --chart-5: oklch(0.72 0.15 95);
+  --sidebar: oklch(0.985 0.008 240);
+  --sidebar-foreground: oklch(0.21 0.03 250);
+  --sidebar-primary: oklch(0.6 0.14 225);
+  --sidebar-primary-foreground: oklch(0.98 0.01 230);
+  --sidebar-accent: oklch(0.95 0.035 225);
+  --sidebar-accent-foreground: oklch(0.4 0.09 230);
+  --sidebar-border: oklch(0.91 0.012 240);
+  --sidebar-ring: oklch(0.6 0.14 225);
+}
+
+.dark {
+  --background: oklch(0.17 0.02 240);
+  --foreground: oklch(0.96 0.01 230);
+  --card: oklch(0.22 0.025 240);
+  --card-foreground: oklch(0.96 0.01 230);
+  --popover: oklch(0.22 0.025 240);
+  --popover-foreground: oklch(0.96 0.01 230);
+  --primary: oklch(0.72 0.14 225);
+  --primary-foreground: oklch(0.16 0.03 240);
+  --secondary: oklch(0.28 0.03 240);
+  --secondary-foreground: oklch(0.96 0.01 230);
+  --muted: oklch(0.27 0.02 240);
+  --muted-foreground: oklch(0.72 0.02 230);
+  --accent: oklch(0.32 0.05 225);
+  --accent-foreground: oklch(0.92 0.04 225);
+  --destructive: oklch(0.7 0.19 22);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 13%);
+  --ring: oklch(0.72 0.14 225);
+  --chart-1: oklch(0.72 0.14 225);
+  --chart-2: oklch(0.7 0.18 300);
+  --chart-3: oklch(0.75 0.16 55);
+  --chart-4: oklch(0.68 0.22 12);
+  --chart-5: oklch(0.78 0.15 95);
+  --sidebar: oklch(0.2 0.025 240);
+  --sidebar-foreground: oklch(0.96 0.01 230);
+  --sidebar-primary: oklch(0.72 0.14 225);
+  --sidebar-primary-foreground: oklch(0.16 0.03 240);
+  --sidebar-accent: oklch(0.3 0.04 225);
+  --sidebar-accent-foreground: oklch(0.92 0.04 225);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.72 0.14 225);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom scrollbar for long lists */
+.prescripto-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.prescripto-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.prescripto-scroll::-webkit-scrollbar-thumb {
+  background: hsl(var(--border) / 1);
+  border-radius: 9999px;
+}
+.prescripto-scroll::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.6);
+}
+
+/* Subtle grid pattern used on hero sections */
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, color-mix(in oklch, var(--foreground) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklch, var(--foreground) 6%, transparent) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+.animate-float-soft {
+  animation: float-soft 6s ease-in-out infinite;
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--primary) 45%, transparent); }
+  70% { box-shadow: 0 0 0 18px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+.animate-pulse-ring {
+  animation: pulse-ring 2.4s ease-out infinite;
+}
+
+/* ════════════════════════════════════════════════════════════════════════ */
+/* SYNCED WAVE EFFECT — text gradient + background aurora use the SAME       */
+/* color palette (cyan → blue → violet) so they feel coordinated. The text  */
+/* cycles fast (3s) while the background drifts slowly (20-28s) — the bg is */
+/* the ambient echo of the text wave, creating a unified living feel.       */
+/* ════════════════════════════════════════════════════════════════════════ */
+
+/* Text wave — "Route" in logo + "right doctor" in hero */
+@keyframes textWaveSync {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+.text-wave {
+  background: linear-gradient(
+    90deg,
+    #06b6d4 0%,    /* cyan  */
+    #0ea5e9 20%,   /* sky   */
+    #3b82f6 40%,   /* blue  */
+    #6366f1 55%,   /* indigo */
+    #8b5cf6 70%,   /* violet */
+    #3b82f6 85%,   /* blue  */
+    #06b6d4 100%   /* cyan  */
+  );
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: textWaveSync 4s ease-in-out infinite;
+}
+
+/* Background aurora — same colours, slow drift, very low opacity */
+@keyframes auroraSync1 {
+  0%, 100% { transform: translate(0%, 0%) scale(1); opacity: 0.07; }
+  33%      { transform: translate(10%, -6%) scale(1.2); opacity: 0.05; }
+  66%      { transform: translate(-6%, 8%) scale(0.85); opacity: 0.08; }
+}
+@keyframes auroraSync2 {
+  0%, 100% { transform: translate(0%, 0%) scale(1); opacity: 0.06; }
+  33%      { transform: translate(-8%, 5%) scale(1.15); opacity: 0.04; }
+  66%      { transform: translate(7%, -7%) scale(1.05); opacity: 0.07; }
+}
+@keyframes auroraSync3 {
+  0%, 100% { transform: translate(0%, 0%) scale(1); opacity: 0.05; }
+  50%      { transform: translate(6%, 6%) scale(1.25); opacity: 0.03; }
+}
+
+.aurora-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.aurora-blob-1 {
+  background: #06b6d4; /* cyan — matches text-wave start */
+  animation: auroraSync1 20s ease-in-out infinite;
+}
+.aurora-blob-2 {
+  background: #3b82f6; /* blue — matches text-wave mid */
+  animation: auroraSync2 24s ease-in-out infinite;
+}
+.aurora-blob-3 {
+  background: #8b5cf6; /* violet — matches text-wave peak */
+  animation: auroraSync3 22s ease-in-out infinite;
+}
+
+/* Reduced motion — stop animations for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .text-wave { animation: none; }
+  .aurora-blob { animation: none; opacity: 0.04; }
+}

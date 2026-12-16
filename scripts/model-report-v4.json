@@ -1,0 +1,44 @@
+{
+  "trained": "2026-11-14T13:06:45Z",
+  "seed": 42,
+  "teacher": "logreg-v3 (public/nb-model.json)",
+  "corpus": {
+    "real": 40000,
+    "distilled": 45646,
+    "salad": 8000
+  },
+  "test_metrics": {
+    "teacher_routing_agreement": 0.9663,
+    "urgency_accuracy": 0.9401,
+    "ece_spec_uncalibrated": 0.1063,
+    "ece_spec_calibrated": 0.113,
+    "mean_abs_confidence_gap_vs_teacher_pts": 2.75,
+    "gated_coverage": 0.9831,
+    "spec_gate_rate_matched": {
+      "teacher": 0.0171,
+      "mlp": 0.0177,
+      "tau": 0.34
+    }
+  },
+  "anti_hallucination": [
+    "closed output space: 18 seeded specialities + 3 urgency levels",
+    "knowledge distillation from gate-validated v3 LogReg teacher",
+    "temperature-calibrated posteriors (per head)",
+    "abstain gates enforced at inference (nb-predict.ts)",
+    "deterministic pure-function inference, fixed seed training"
+  ],
+  "vocab_sha256": "1cdabbabf89316b2",
+  "file_size_bytes": 1038905,
+  "hidden": [
+    256,
+    96
+  ],
+  "temperature": {
+    "spec": 1.045,
+    "urgency": 1.2937
+  },
+  "gates": {
+    "spec_posterior": 0.34,
+    "urgency_posterior": 0.5
+  }
+}

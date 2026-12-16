@@ -1,0 +1,224 @@
+// Prisma schema for Prescripto — an AI-powered doctor appointment platform
+// Learn more: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String
+  password  String
+  gender    String   @default("Not Selected")
+  age       String   @default("Not Selected")
+  dob       String   @default("Not Selected")
+  phone     String   @default("Not Selected")
+  address1  String   @default("")
+  address2  String   @default("")
+  image     String   @default("")
+  role      String   @default("patient")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  appointments  Appointment[] @relation("UserAppointments")
+  sessions      Session[]
+  chatMessages  ChatMessage[]
+}
+
+model Doctor {
+  id          String   @id @default(cuid())
+  email       String   @unique
+  name        String
+  // v80: no DB-level shared default — the seed and the admin route always
+  // provide a scrypt "salt:hash" (never plaintext; the login route rejects
+  // anything else).
+  password    String
+  speciality  String
+  degree      String
+  experience  Int
+  about       String
+  fees        Int
+  address1    String
+  address2    String
+  image       String
+  available   Boolean  @default(true)
+  approved    Boolean  @default(true)
+  paused      Boolean  @default(false)
+  workingHours String  @default("10:00-19:00;1,2,3,4,5,6")
+  // slotsBooked stored as JSON string: {"21_8_2026": ["10:00","16:00"]}
+  slotsBooked String   @default("{}")
+  // v80: bumped by the admin panel on a password change — invalidates all
+  // previously issued `doc.*` HMAC tokens for this doctor.
+  tokenVersion Int     @default(0)
+  createdAt   DateTime @default(now())
+
+  appointments Appointment[] @relation("DoctorAppointments")
+}
+
+model Appointment {
+  id          String   @id @default(cuid())
+  userId      String
+  doctorId    String
+  slotDate    String // "d_m_yyyy"
+  slotTime    String // "10:00"
+  amount      Int
+  cancelled   Boolean  @default(false)
+  isCompleted Boolean  @default(false)
+  // Razorpay payment status: "pending" (default), "paid", "failed"
+  paymentStatus  String  @default("pending")
+  razorpayPaymentId String?
+  razorpayOrderId  String?
+  // snapshot of user + doctor at booking time
+  userName    String
+  userEmail   String
+  doctorName  String
+  doctorSpeciality String
+  doctorImage String
+  doctorDegree String
+  doctorFees   Int
+  doctorAddress1 String
+  doctorAddress2 String
+  createdAt   DateTime @default(now())
+
+  user   User   @relation("UserAppointments", fields: [userId], references: [id])
+  doctor Doctor @relation("DoctorAppointments", fields: [doctorId], references: [id])
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  userId    String
+  // v80: SHA-256 of the bearer token (hashSessionToken) — a DB leak must
+  // not become mass account takeover.
+  token     String   @unique
+  createdAt DateTime @default(now())
+  expiresAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+}
+
+// v80: payment-order ledger. `/api/payment/create-order` persists the
+// Razorpay order bound to (user, doctor, slot, amount); `/api/payment/verify`
+// consumes it exactly once. This closes order/slot/amount tampering and
+// payment replay (the signature alone proved a real payment, not that it
+// paid for THIS booking).
+model PaymentOrder {
+  id        String   @id @default(cuid())
+  orderId   String   @unique // Razorpay order_id
+  userId    String
+  doctorId  String
+  slotDate  String
+  slotTime  String
+  amount    Int // paise, copied from the doctor's fee at creation
+  status    String   @default("open") // open | consumed
+  createdAt DateTime @default(now())
+}
+
+// Persisted symptom-checker conversation history. One row per chat message
+// (user or AI). The full SymptomAnalysis JSON is stored on `analysis` so the
+// AI bubble can be re-rendered exactly as it was after a page reload.
+model ChatMessage {
+  id        String   @id @default(cuid())
+  userId    String
+  role      String   // "user" | "ai"
+  text      String   @default("")  // raw text (user input or AI text-only reply)
+  analysis  String   @default("")  // JSON-encoded SymptomAnalysis (AI messages only, "" otherwise)
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// ── Passwordless OTP login (email code) ─────────────────────────────────────
+// A login request creates ONE row here. The 6-digit code is stored ONLY as a
+// salted scrypt hash (never plaintext), expires in 10 minutes, allows at most
+// 5 wrong attempts, and is single-use. Requesting a new code deletes the
+// previous unconsumed row for that address. `name` is captured at request
+// time and used ONLY if the email has no account yet — first successful
+// verification creates the account (with an unguessable random password
+// hash, since the schema requires one; OTP accounts simply have no usable
+// password). Admin-role accounts are refused OTP login by the API.
+//
+// v54 — EVERY patient-facing auth path is now OTP-verified; `purpose` keeps
+// the flows from mixing (a code issued for one flow cannot verify another):
+//   "login"       email-code tab (classic passwordless login / signup)
+//   "pw-login"    password tab → step 2 (password accepted, code required)
+//   "pw-register" password tab signup → code before the account is created
+//   "pw-reset"    forgot-password → code verified together with the new
+//                 password in one atomic request (no reset-ticket window)
+//   "google"      "Continue with Google" → code to the Google address
+// `meta` carries the pending payload between the steps as JSON (e.g. the
+// signup name + scrypt password hash); it is cleared when the row is
+// consumed. Admin accounts stay password-only (the admin account cannot
+// receive mail — OTP there would brick the trust root).
+model OtpCode {
+  id         String    @id @default(cuid())
+  email      String    // lowercase
+  name       String    @default("") // display name for first-time account creation
+  codeHash   String    // "<salt>:<scrypt(code, salt)>"
+  purpose    String    @default("login")
+  meta       String    @default("") // JSON payload for the verify step ("" once consumed)
+  attempts   Int       @default(0)  // wrong verifications so far
+  expiresAt  DateTime
+  consumedAt DateTime? // set on successful verify (single use)
+  createdAt  DateTime  @default(now())
+
+  @@index([email, createdAt])
+}
+
+// ── Admin-configured app settings (key/value) ──────────────────────────────
+// Currently holds the OTP email sender under key "smtp" (JSON: host, port,
+// user, pass, from). An admin can attach a real mail account from the admin
+// panel WITHOUT a redeploy — .env never reaches Embarko production, but the
+// DB persists across redeploys. The password is stored as-is in SQLite:
+// demo-grade for a single-admin academic app whose DB is not publicly
+// reachable; the API never returns it to any client.
+model AppConfig {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+// ── Learning-from-corrections loop ──────────────────────────────────────────
+// Every piece of raw feedback (patient thumbs-down, doctor correction) lands
+// here as "pending". Only rows APPROVED by a doctor or admin ever influence
+// routing:
+//
+//   • Override layer — approved rows are matched in /api/symptom/analyze
+//     AFTER the red-flag safety rules (those can never be overridden) but
+//     BEFORE the statistical model. A corrected presentation therefore
+//     deterministically never recurs — same input, same verified answer.
+//   • Periodic retraining — approved rows are the ONLY feedback allowed
+//     into model retraining, and only after the candidate model passes the
+//     gold-standard set with zero regressions (scripts/retrain-validate.sh).
+//
+// Anti-poisoning: patients are weak signals (rate-limited, never
+// auto-applied); doctors and admins are strong signals but submissions still
+// pass review (admins may self-approve — admin is the designated trust root;
+// doctors cannot self-approve). Everything is auditable below.
+model Correction {
+  id           String    @id @default(cuid())
+  // Snapshot of what was analyzed
+  symptomsText String    // raw user input at analysis time
+  symptoms     String    @default("[]") // JSON array: extracted symptoms (normalized, sorted)
+  // What the system originally said (audit trail)
+  predictedDisease    String? // model/rule condition (null if none)
+  predictedSpeciality String  // speciality that was routed
+  // The verified truth
+  correctedDisease    String? // verified condition (null = speciality-only correction)
+  correctedSpeciality String  // verified speciality (one of the 18 seeded)
+  correctedSeverity   String  @default("moderate") // "mild" | "moderate" | "severe"
+  note         String    @default("") // clinical note from reviewer/submitter
+  // Provenance & workflow
+  source       String    @default("patient") // "patient" | "doctor"
+  status       String    @default("pending") // "pending" | "approved" | "rejected"
+  submittedBy  String    @default("") // "patient <name> (<id>)" | "Dr. <name> (<id>)" | "admin <email>"
+  reviewedBy   String    @default("") // identity of the approver/rejecter
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  reviewedAt   DateTime?
+}

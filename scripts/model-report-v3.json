@@ -1,0 +1,78 @@
+{
+  "selected": {
+    "speciality_head": "logreg",
+    "disease_head": "logreg"
+  },
+  "candidates": {
+    "spec:bernoulli_nb": {
+      "acc": 0.8429,
+      "f1": 0.7979,
+      "size_mb": 0.0576
+    },
+    "spec:logreg": {
+      "acc": 0.907,
+      "f1": 0.8812,
+      "size_mb": 0.0523
+    },
+    "spec:logreg_balanced": {
+      "acc": 0.8839,
+      "f1": 0.8386,
+      "size_mb": 0.0523
+    },
+    "dis:bernoulli_nb": {
+      "top1": 0.8458,
+      "top3": 0.9434,
+      "size_mb": 2.2764
+    },
+    "dis:logreg": {
+      "top1": 0.8671,
+      "top3": 0.9611,
+      "size_mb": 2.1113
+    }
+  },
+  "gate": {
+    "threshold": 0.35,
+    "coverage": 0.995,
+    "routed_accuracy": 0.9175879396984925
+  },
+  "speciality_distribution": {
+    "General physician": 48695,
+    "Gynecologist": 19280,
+    "Dermatologists": 23513,
+    "Gastroenterologist": 24357,
+    "Cardiologist": 11020,
+    "Neurologist": 15396,
+    "Pulmonologist": 11524,
+    "Endocrinologist": 2816,
+    "Orthopedist": 25690,
+    "Rheumatologist": 3947,
+    "ENT Specialist": 18849,
+    "Urologist": 15149,
+    "General Surgeon": 4034,
+    "Vascular Surgeon": 1926,
+    "Infectious Disease Specialist": 3789,
+    "Pediatricians": 1342,
+    "Oncologist": 1052,
+    "Ophthalmologist": 14566
+  },
+  "meta": {
+    "version": 3,
+    "source": "kaggle/abhishekgodara/symptoms-to-diseases",
+    "n_train": 197556,
+    "n_test": 49389,
+    "n_diseases": 713,
+    "n_symptoms": 377,
+    "digits": 5,
+    "aug_rows": 740,
+    "sklearn": "1.6.1",
+    "spec_model": "logreg",
+    "disease_model": "logreg",
+    "metrics": {
+      "speciality_accuracy": 0.907,
+      "speciality_macro_f1": 0.8812,
+      "disease_top1": 0.8671,
+      "disease_top3": 0.9611
+    },
+    "trained_at": "2026-11-10T11:22:33Z"
+  }
+}

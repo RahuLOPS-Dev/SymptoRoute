@@ -1,0 +1,103 @@
+{
+  "model": "public/nb-model.json (v3, logreg both heads, 5-digit rounded)",
+  "eval_protocol": "hold-out 20% (49,389 rows), stratified by disease, seed 42 \u2014 reproduced identically to training; metrics computed on the deployed exported weights",
+  "speciality_head": {
+    "top1_accuracy": 0.90704,
+    "balanced_accuracy": 0.87345,
+    "macro_f1": 0.88116,
+    "weighted_f1": 0.90628,
+    "brier_multiclass": 0.12967,
+    "brier_normalized": 0.06483,
+    "log_loss": 0.23906,
+    "ece_15bins": 0.01352,
+    "mean_confidence": 0.89465,
+    "gate": {
+      "threshold": 0.35,
+      "coverage": 0.99131,
+      "routed_accuracy": 0.91215
+    },
+    "per_class_recall": {
+      "General physician": {
+        "n_test": 9738,
+        "recall": 0.8230642842472787
+      },
+      "Gynecologist": {
+        "n_test": 3857,
+        "recall": 0.9569613689395904
+      },
+      "Dermatologists": {
+        "n_test": 4702,
+        "recall": 0.9698000850701829
+      },
+      "Gastroenterologist": {
+        "n_test": 4871,
+        "recall": 0.958940669267091
+      },
+      "Cardiologist": {
+        "n_test": 2202,
+        "recall": 0.9436875567665758
+      },
+      "Neurologist": {
+        "n_test": 3079,
+        "recall": 0.8431308866515103
+      },
+      "Pulmonologist": {
+        "n_test": 2304,
+        "recall": 0.9197048611111112
+      },
+      "Endocrinologist": {
+        "n_test": 564,
+        "recall": 0.8297872340425532
+      },
+      "Orthopedist": {
+        "n_test": 5139,
+        "recall": 0.9180774469741195
+      },
+      "Rheumatologist": {
+        "n_test": 790,
+        "recall": 0.7544303797468355
+      },
+      "ENT Specialist": {
+        "n_test": 3771,
+        "recall": 0.9398037655794219
+      },
+      "Urologist": {
+        "n_test": 3030,
+        "recall": 0.9623762376237623
+      },
+      "General Surgeon": {
+        "n_test": 807,
+        "recall": 0.8810408921933085
+      },
+      "Vascular Surgeon": {
+        "n_test": 386,
+        "recall": 0.9248704663212435
+      },
+      "Infectious Disease Specialist": {
+        "n_test": 757,
+        "recall": 0.7754293262879789
+      },
+      "Pediatricians": {
+        "n_test": 269,
+        "recall": 0.6877323420074349
+      },
+      "Oncologist": {
+        "n_test": 209,
+        "recall": 0.6555023923444976
+      },
+      "Ophthalmologist": {
+        "n_test": 2914,
+        "recall": 0.9776938915579959
+      }
+    }
+  },
+  "disease_head": {
+    "top1_accuracy": 0.86706,
+    "top3_accuracy": 0.96106,
+    "top5_accuracy": 0.98026,
+    "balanced_accuracy": 0.8352,
+    "macro_f1": 0.8256,
+    "brier_multiclass": 0.16529
+  },
+  "runtime_sec": 6.6
+}

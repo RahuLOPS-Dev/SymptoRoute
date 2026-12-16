@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Refund &amp; Cancellation Policy — SymptoRoute</title>
+<meta name="description" content="Appointment cancellation and refund terms for SymptoRoute.">
+<script>
+/* Follow the app's theme (next-themes stores "light" | "dark" | "system" in
+   localStorage under "theme") so this static page never blinds a dark-mode
+   user. Blocking script in <head> = no light flash before paint. */
+(function () {
+  try {
+    var t = localStorage.getItem("theme");
+    if (t === "dark" || (t !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches))
+      document.documentElement.classList.add("dark");
+  } catch (e) {}
+})();
+window.addEventListener("storage", function (e) {
+  if (e.key !== "theme") return;
+  try {
+    var t = localStorage.getItem("theme");
+    var dark = t === "dark" || (t !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.classList.toggle("dark", dark);
+  } catch (err) {}
+});
+</script>
+<style>
+  :root { --teal:#0d9488; --teal-dark:#0f766e; --accent:#0f766e; --ink:#1c1917; --muted:#57534e; --bg:#fafaf9; --card:#ffffff; --line:#e7e5e4; --tag-bg:#ccfbf1; --th-bg:#f0fdfa; }
+  html.dark { --accent:#2dd4bf; --ink:#f5f5f4; --muted:#a8a29e; --bg:#0c0a09; --card:#1c1917; --line:#292524; --tag-bg:#134e4a; --th-bg:#134e4a; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; color:var(--ink); background:var(--bg); line-height:1.65; }
+  .topbar { position:sticky; top:0; z-index:10; display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.7rem 1.25rem; background:rgba(255,255,255,.88); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+  html.dark .topbar { background:rgba(28,25,23,.88); }
+  .topbar a.back { color:var(--accent); text-decoration:none; font-weight:700; font-size:.88rem; white-space:nowrap; }
+  .topbar a.back:hover { text-decoration:underline; }
+  .topbar .crumb { font-size:.8rem; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  header { background:linear-gradient(135deg,#0f766e,#0d9488); color:#fff; padding:2.5rem 1.25rem; }
+  header .wrap { max-width:52rem; margin:0 auto; }
+  h1 { font-size:1.75rem; font-weight:800; letter-spacing:-.02em; }
+  header p { margin-top:.35rem; opacity:.92; font-size:.9rem; }
+  main { max-width:52rem; margin:0 auto; padding:2rem 1.25rem 3.5rem; }
+  h2 { font-size:1.05rem; font-weight:700; margin:1.75rem 0 .5rem; color:var(--accent); }
+  p, li { font-size:.92rem; color:var(--muted); }
+  strong { color:var(--ink); }
+  ul { padding-left:1.25rem; margin:.4rem 0; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:.85rem; padding:1.1rem 1.25rem; margin-top:1.25rem; }
+  .tag { display:inline-block; background:var(--tag-bg); color:var(--accent); font-size:.72rem; font-weight:700; border-radius:999px; padding:.15rem .6rem; margin-bottom:.5rem; letter-spacing:.04em; }
+  table { width:100%; border-collapse:collapse; margin-top:.75rem; background:var(--card); border:1px solid var(--line); border-radius:.6rem; overflow:hidden; font-size:.9rem; }
+  th, td { text-align:left; padding:.6rem .8rem; border-bottom:1px solid var(--line); color:var(--muted); }
+  th { background:var(--th-bg); color:var(--accent); font-weight:700; }
+  tr:last-child td { border-bottom:none; }
+  footer { border-top:1px solid var(--line); padding:1.25rem; text-align:center; font-size:.8rem; color:var(--muted); background:var(--card); }
+  footer a { color:var(--accent); text-decoration:none; }
+  footer a:hover { text-decoration:underline; }
+</style>
+</head>
+<body>
+<nav class="topbar" aria-label="Page navigation">
+  <a class="back" href="/">&#8592; Back to SymptoRoute</a>
+  <span class="crumb">Refund &amp; Cancellation Policy</span>
+</nav>
+<header>
+  <div class="wrap">
+    <h1>Refund &amp; Cancellation Policy</h1>
+    <p>SymptoRoute · Last updated: 23 November 2026</p>
+  </div>
+</header>
+<main>
+  <div class="card">
+    <span class="tag">ACADEMIC DEMO PROJECT</span>
+    <p>This policy explains how appointment cancellations and refunds work on SymptoRoute. Where online payment is activated, payments are collected through the Razorpay payment gateway and refunds are issued back to the original payment method.</p>
+  </div>
+
+  <h2>1. Cancelling an appointment</h2>
+  <ul>
+    <li>You can cancel a booked appointment free of charge any time <strong>before the appointment slot begins</strong>, from the "My Appointments" section.</li>
+    <li>Cancelling frees the slot so it can be booked by another patient.</li>
+    <li>If you miss an appointment without cancelling, it is marked as missed; no fee is charged in the demonstration.</li>
+  </ul>
+
+  <h2>2. Refund eligibility (paid bookings, when online payment is active)</h2>
+  <table>
+    <tr><th>Scenario</th><th>Refund</th></tr>
+    <tr><td>Cancelled before the slot start time</td><td>100% refund of the consultation fee</td></tr>
+    <tr><td>Doctor cancels or pauses the clinic</td><td>100% refund, initiated automatically</td></tr>
+    <tr><td>Technical failure on our side preventing the consultation</td><td>100% refund</td></tr>
+    <tr><td>No-show (not cancelled before slot start)</td><td>No refund of the demonstration fee</td></tr>
+  </table>
+
+  <h2>3. Refund timelines</h2>
+  <ul>
+    <li>Approved refunds are initiated within <strong>2 business days</strong> of approval.</li>
+    <li>Credit reflects in your account per your bank's or card issuer's processing time, typically <strong>5–7 business days</strong> after initiation.</li>
+    <li>Payment gateway charges, where non-refundable by the gateway, may be deducted as per the gateway's policy.</li>
+  </ul>
+
+  <h2>4. How to request a refund or dispute a charge</h2>
+  <p>Write to <strong>support@symptoroute.dev</strong> with your registered e-mail and appointment details. We respond within 3 business days. Genuine disputes are resolved in the patient's favour wherever the fault lies with the clinic or the platform.</p>
+
+  <h2>5. Emergency note</h2>
+  <p>Refunds and bookings aside — if you are experiencing a medical emergency, call 108 or 112 (India) immediately rather than waiting for any appointment.</p>
+
+  <h2>6. Contact</h2>
+  <p>SymptoRoute Project Lab, Naini, Prayagraj 211010, Uttar Pradesh, India · support@symptoroute.dev</p>
+</main>
+<footer>
+  <a href="/">← Back to SymptoRoute</a> · <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Service</a>
+</footer>
+</body>
+</html>

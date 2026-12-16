@@ -1,0 +1,35 @@
+==> Backup v41 (deploy version v41-1794727321, app symptoroute)
+    version sources: local upload/=40  live=39
+==> staged 252 files (permissions normalized)
+==> live docs staged: public/docs/{README,AGENTS-CONTEXT,PROGRESS,worklog,RESTORE}.md
+==> local backup: upload/symptoroute-v41.zip (8.9M)
+==> live source staged: latest.zip (= v41) + previous.zip ("v39") + MANIFEST.json
+==> /tmp snapshot refreshed (/tmp/my-project + /tmp/symptoroute-latest.zip)
+==> git: nothing new to commit
+==> deploy skill missing — restoring it
+Cloning into '/home/z/.agents/skills/embarko-deploy'...
+==> App: symptoroute  Version: v41-1794727321
+==> Packaging .deploy-stage -> /tmp/symptoroute.tar.gz
+==> Deploying to https://ship.embarko.ai/apps
+==> Response:
+{"success":true,"status":"building","app":{"name":"symptoroute","kind":"service","claimed":true,"id":"cmw2brab00jlsw56w5fm8kcdj","deploymentId":"cmwhicavn0f6w1jylqmtb5tz0"},"action":"updated","next":"Building: poll links.status every 10 seconds until it says \"live\", \"failed\" or \"crashed\".","links":{"status":"https://ship.embarko.ai/apps/symptoroute/status","feedback":"https://ship.embarko.ai/apps/symptoroute/customer-query"}}
+
+==> Deploy accepted — polling https://ship.embarko.ai/apps/symptoroute/status...
+==> Deploy succeeded.
+==> Next:
+Live: give the user links.app. If they want it listed publicly, follow links.help.
+==> Live:
+https://symptoroute.embarko.app
+==> live check: https://symptoroute.embarko.app → HTTP 200
+==> swap verified: new instance booted (2026-11-15T07:27:03.513Z), canaries route correctly (chest-pian→Cardiologist, preeclampsia→Gynecologist)
+==> live backup file: /docs/AGENTS-CONTEXT.md → HTTP 200
+==> live backup file: /docs/RESTORE.md → HTTP 200
+==> live backup file: /source-backup/latest.zip → HTTP 200
+==> live backup file: /source-backup/MANIFEST.json → HTTP 200
+==> live backup file: /source-backup/previous.zip → HTTP 200
+==> BACKUP COMPLETE  v41: zip in upload/ + /tmp + git + live on Embarko (v41-1794727321 @ symptoroute)
+    fetch-everything URLs (token-free, for any wiped machine/AI agent):
+      https://symptoroute.embarko.app/source-backup/latest.zip          (updated  = v41)
+      https://symptoroute.embarko.app/source-backup/previous.zip         (previous = "v39")
+      https://symptoroute.embarko.app/source-backup/MANIFEST.json       (index: updated + previous)
+      https://symptoroute.embarko.app/docs/AGENTS-CONTEXT.md

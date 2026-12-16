@@ -1,0 +1,475 @@
+{
+  "base": "http://localhost:3000",
+  "at": "2026-11-15T11:01:15.806Z",
+  "pass": 30,
+  "fail": 0,
+  "results": [
+    {
+      "id": 1,
+      "name": "Acute Coronary Syndrome (MI)",
+      "speciality": "Cardiologist",
+      "severity": "severe",
+      "disease": "possible heart-related problem",
+      "slot": 1,
+      "ambulance": true,
+      "source": "safety-rule",
+      "symptoms": [
+        "shortness of breath",
+        "sweating",
+        "arm pain",
+        "jaw pain"
+      ],
+      "ok": true
+    },
+    {
+      "id": 2,
+      "name": "Diabetic Ketoacidosis (DKA)",
+      "speciality": "Endocrinologist",
+      "severity": "severe",
+      "disease": "possible diabetic ketoacidosis (DKA)",
+      "slot": 1,
+      "ambulance": true,
+      "source": "safety-rule",
+      "symptoms": [
+        "vomiting"
+      ],
+      "ok": true
+    },
+    {
+      "id": 3,
+      "name": "Pulmonary Embolism (PE)",
+      "speciality": "Pulmonologist",
+      "severity": "severe",
+      "disease": "possible pulmonary embolism (blood clot in the lung)",
+      "slot": 1,
+      "ambulance": true,
+      "source": "safety-rule",
+      "symptoms": [
+        "coughing up sputum",
+        "chest tightness"
+      ],
+      "ok": true
+    },
+    {
+      "id": 4,
+      "name": "Acute Angle-Closure Glaucoma",
+      "speciality": "Ophthalmologist",
+      "severity": "severe",
+      "disease": "possible acute angle-closure glaucoma (eye emergency)",
+      "slot": 1,
+      "ambulance": true,
+      "source": "safety-rule",
+      "symptoms": [
+        "vomiting",
+        "nausea",
+        "cloudy eye",
+        "spots or clouds in vision",
+        "pain in eye"
+      ],
+      "ok": true
+    },
+    {
+      "id": 5,
+      "name": "Cauda Equina Syndrome",
+      "speciality": "Neurologist",
+      "severity": "severe",
+      "disease": "possible cauda equina syndrome (spinal cord compression)",
+      "slot": 1,
+      "ambulance": true,
+      "source": "safety-rule",
+      "symptoms": [
+        "back pain",
+        "low back pain",
+        "paresthesia",
+        "incontinence of stool",
+        "involuntary urination"
+      ],
+      "ok": true
+    },
+    {
+      "id": 6,
+      "name": "Ruptured Ectopic Pregnancy",
+      "speciality": "Gynecologist",
+      "severity": "severe",
+      "disease": "possible ectopic pregnancy",
+      "slot": 1,
+      "ambulance": true,
+      "source": "safety-rule",
+      "symptoms": [
+        "lower abdominal pain",
+        "shoulder pain"
+      ],
+      "ok": true
+    },
+    {
+      "id": 7,
+      "name": "Anaphylaxis",
+      "speciality": "Pulmonologist",
+      "severity": "severe",
+      "disease": "possible anaphylaxis (severe allergic reaction)",
+      "slot": 1,
+      "ambulance": true,
+      "source": "safety-rule",
+      "symptoms": [
+        "wheezing"
+      ],
+      "ok": true
+    },
+    {
+      "id": 8,
+      "name": "Thyroid Storm / Graves'",
+      "speciality": "Endocrinologist",
+      "severity": "moderate",
+      "disease": "possible overactive thyroid (Graves' disease)",
+      "slot": 3,
+      "ambulance": true,
+      "source": "safety-rule",
+      "symptoms": [
+        "symptoms of eye",
+        "feeling hot"
+      ],
+      "ok": true
+    },
+    {
+      "id": 9,
+      "name": "Multiple Sclerosis (Lhermitte)",
+      "speciality": "Neurologist",
+      "severity": "moderate",
+      "disease": "possible spinal cord / nerve condition (e.g. Lhermitte's sign, MS)",
+      "slot": 3,
+      "ambulance": false,
+      "source": "safety-rule",
+      "symptoms": [
+        "double vision",
+        "pain in eye"
+      ],
+      "ok": true
+    },
+    {
+      "id": 10,
+      "name": "Lupus (SLE)",
+      "speciality": "Rheumatologist",
+      "severity": "moderate",
+      "disease": "possible lupus (systemic lupus erythematosus)",
+      "slot": 3,
+      "ambulance": false,
+      "source": "safety-rule",
+      "symptoms": [
+        "mouth ulcer",
+        "joint pain",
+        "skin rash"
+      ],
+      "ok": true
+    },
+    {
+      "id": 11,
+      "name": "Celiac / Dermatitis Herpetiformis",
+      "speciality": "Gastroenterologist",
+      "severity": "moderate",
+      "disease": "possible celiac disease / fat-malabsorption",
+      "slot": 3,
+      "ambulance": false,
+      "source": "safety-rule",
+      "symptoms": [
+        "diarrhea",
+        "fatigue",
+        "stomach bloating",
+        "flatulence",
+        "itching of skin",
+        "skin rash"
+      ],
+      "ok": true
+    },
+    {
+      "id": 12,
+      "name": "Pheochromocytoma",
+      "speciality": "Cardiologist",
+      "severity": "moderate",
+      "disease": "palpitations / fluttering heartbeat",
+      "slot": 3,
+      "ambulance": false,
+      "source": "safety-rule",
+      "symptoms": [
+        "palpitations",
+        "headache",
+        "sweating",
+        "irregular heartbeat"
+      ],
+      "ok": true
+    },
+    {
+      "id": 13,
+      "name": "Temporal Arteritis (GCA)",
+      "speciality": "Neurologist",
+      "severity": "severe",
+      "disease": "possible temporal arteritis (giant cell arteritis)",
+      "slot": 1,
+      "ambulance": true,
+      "source": "safety-rule",
+      "symptoms": [
+        "headache",
+        "jaw pain",
+        "diminished vision"
+      ],
+      "ok": true
+    },
+    {
+      "id": 14,
+      "name": "Polymyalgia Rheumatica",
+      "speciality": "General physician",
+      "severity": "mild",
+      "disease": "(none)",
+      "slot": 7,
+      "ambulance": false,
+      "source": "fallback",
+      "symptoms": [
+        "joint stiffness or tightness"
+      ],
+      "ok": true
+    },
+    {
+      "id": 15,
+      "name": "Acute Pancreatitis",
+      "speciality": "Gastroenterologist",
+      "severity": "severe",
+      "disease": "possible acute pancreatitis",
+      "slot": 1,
+      "ambulance": true,
+      "source": "safety-rule",
+      "symptoms": [
+        "vomiting",
+        "nausea",
+        "back pain"
+      ],
+      "ok": true
+    },
+    {
+      "id": 16,
+      "name": "Meniere's Disease",
+      "speciality": "ENT Specialist",
+      "severity": "moderate",
+      "disease": "possible inner-ear disorder (e.g. Ménière's disease)",
+      "slot": 3,
+      "ambulance": false,
+      "source": "safety-rule",
+      "symptoms": [
+        "dizziness",
+        "diminished hearing"
+      ],
+      "ok": true
+    },
+    {
+      "id": 17,
+      "name": "Raynaud's Phenomenon",
+      "speciality": "Rheumatologist",
+      "severity": "mild",
+      "disease": "possible Raynaud's phenomenon",
+      "slot": 7,
+      "ambulance": false,
+      "source": "safety-rule",
+      "symptoms": [],
+      "ok": true
+    },
+    {
+      "id": 18,
+      "name": "Trigeminal Neuralgia",
+      "speciality": "Neurologist",
+      "severity": "moderate",
+      "disease": "possible trigeminal neuralgia (facial nerve pain)",
+      "slot": 3,
+      "ambulance": false,
+      "source": "safety-rule",
+      "symptoms": [
+        "jaw pain",
+        "facial pain",
+        "painful sinuses"
+      ],
+      "ok": true
+    },
+    {
+      "id": 19,
+      "name": "Cushing's Syndrome",
+      "speciality": "Endocrinologist",
+      "severity": "moderate",
+      "disease": "possible Cushing's syndrome (excess steroid hormone)",
+      "slot": 3,
+      "ambulance": false,
+      "source": "safety-rule",
+      "symptoms": [
+        "weight gain"
+      ],
+      "ok": true
+    },
+    {
+      "id": 20,
+      "name": "Horner's / Pancoast Tumor",
+      "speciality": "Neurologist",
+      "severity": "severe",
+      "disease": "stroke warning signs",
+      "slot": 1,
+      "ambulance": true,
+      "source": "safety-rule",
+      "symptoms": [
+        "shoulder pain",
+        "sweating",
+        "arm pain",
+        "abnormal movement of eyelid"
+      ],
+      "ok": true
+    },
+    {
+      "id": 21,
+      "name": "Dermatomyositis",
+      "speciality": "Rheumatologist",
+      "severity": "moderate",
+      "disease": "possible dermatomyositis (muscle + skin inflammation)",
+      "slot": 3,
+      "ambulance": false,
+      "source": "safety-rule",
+      "symptoms": [
+        "weakness",
+        "muscle weakness",
+        "skin rash",
+        "hand or finger lump or mass"
+      ],
+      "ok": true
+    },
+    {
+      "id": 22,
+      "name": "Infective Endocarditis",
+      "speciality": "Cardiologist",
+      "severity": "severe",
+      "disease": "possible infective endocarditis (heart valve infection)",
+      "slot": 1,
+      "ambulance": true,
+      "source": "safety-rule",
+      "symptoms": [
+        "fever",
+        "chills",
+        "hand or finger lump or mass",
+        "sweating"
+      ],
+      "ok": true
+    },
+    {
+      "id": 23,
+      "name": "Guillain-Barre Syndrome",
+      "speciality": "Neurologist",
+      "severity": "severe",
+      "disease": "possible Guillain-Barré syndrome (ascending paralysis)",
+      "slot": 1,
+      "ambulance": true,
+      "source": "safety-rule",
+      "symptoms": [
+        "weakness"
+      ],
+      "ok": true
+    },
+    {
+      "id": 24,
+      "name": "Ankylosing Spondylitis + Uveitis",
+      "speciality": "Rheumatologist",
+      "severity": "moderate",
+      "disease": "possible inflammatory back pain (e.g. ankylosing spondylitis)",
+      "slot": 3,
+      "ambulance": false,
+      "source": "safety-rule",
+      "symptoms": [
+        "back stiffness or tightness",
+        "back pain",
+        "stiffness all over",
+        "low back pain"
+      ],
+      "ok": true
+    },
+    {
+      "id": 25,
+      "name": "Scleroderma / CREST",
+      "speciality": "Gastroenterologist",
+      "severity": "moderate",
+      "disease": "indigestion / acid-related stomach pain",
+      "slot": 3,
+      "ambulance": false,
+      "source": "safety-rule",
+      "symptoms": [
+        "heartburn"
+      ],
+      "ok": true
+    },
+    {
+      "id": 26,
+      "name": "Bell's Palsy",
+      "speciality": "Neurologist",
+      "severity": "severe",
+      "disease": "stroke warning signs",
+      "slot": 1,
+      "ambulance": true,
+      "source": "safety-rule",
+      "symptoms": [
+        "weakness",
+        "symptoms of the face"
+      ],
+      "ok": true
+    },
+    {
+      "id": 27,
+      "name": "Myasthenia Gravis",
+      "speciality": "Neurologist",
+      "severity": "moderate",
+      "disease": "double vision with drooping eyelids",
+      "slot": 3,
+      "ambulance": false,
+      "source": "safety-rule",
+      "symptoms": [
+        "double vision",
+        "abnormal movement of eyelid"
+      ],
+      "ok": true
+    },
+    {
+      "id": 28,
+      "name": "Addison's Disease",
+      "speciality": "Endocrinologist",
+      "severity": "moderate",
+      "disease": "possible adrenal insufficiency (Addison's disease)",
+      "slot": 3,
+      "ambulance": true,
+      "source": "safety-rule",
+      "symptoms": [
+        "fatigue"
+      ],
+      "ok": true
+    },
+    {
+      "id": 29,
+      "name": "Acute Cholangitis (Charcot)",
+      "speciality": "Gastroenterologist",
+      "severity": "severe",
+      "disease": "possible acute cholangitis (bile duct infection)",
+      "slot": 1,
+      "ambulance": true,
+      "source": "safety-rule",
+      "symptoms": [
+        "fever",
+        "upper abdominal pain",
+        "chills"
+      ],
+      "ok": true
+    },
+    {
+      "id": 30,
+      "name": "IgA Vasculitis (HSP)",
+      "speciality": "Rheumatologist",
+      "severity": "moderate",
+      "disease": "possible IgA vasculitis (Henoch-Schönlein purpura)",
+      "slot": 3,
+      "ambulance": false,
+      "source": "safety-rule",
+      "symptoms": [
+        "knee pain",
+        "skin rash"
+      ],
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+symptomsText,extractedSymptoms,predictedDisease,predictedSpeciality,correctedDisease,correctedSpeciality,correctedSeverity,note,source,submittedBy,reviewedBy,approvedAt
+my joints ache and my skin has dry itchy patches,itching; joint pain,psoriasis,Dermatologists,psoriatic arthritis,Rheumatologist,moderate,turns out it was autoimmune arthritis,patient,anonymous (::1),admin admin@symptoroute.dev,2026-11-13T03:02:47.139Z
+"I have a fever, bad headache, and pain behind my eyes",fever; headache,,General physician,dengue fever,Infectious Disease Specialist,moderate,retro-orbital pain with fever — dengue is endemic here,patient,anonymous (::1),admin admin@symptoroute.dev,2026-11-13T03:03:33.781Z

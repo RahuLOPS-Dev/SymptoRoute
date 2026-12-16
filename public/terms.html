@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Terms of Service — SymptoRoute</title>
+<meta name="description" content="The terms that govern use of the SymptoRoute application.">
+<script>
+/* Follow the app's theme (next-themes stores "light" | "dark" | "system" in
+   localStorage under "theme") so this static page never blinds a dark-mode
+   user. Blocking script in <head> = no light flash before paint. */
+(function () {
+  try {
+    var t = localStorage.getItem("theme");
+    if (t === "dark" || (t !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches))
+      document.documentElement.classList.add("dark");
+  } catch (e) {}
+})();
+window.addEventListener("storage", function (e) {
+  if (e.key !== "theme") return;
+  try {
+    var t = localStorage.getItem("theme");
+    var dark = t === "dark" || (t !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.classList.toggle("dark", dark);
+  } catch (err) {}
+});
+</script>
+<style>
+  :root { --teal:#0d9488; --teal-dark:#0f766e; --accent:#0f766e; --ink:#1c1917; --muted:#57534e; --bg:#fafaf9; --card:#ffffff; --line:#e7e5e4; --tag-bg:#ccfbf1; --alert-bg:#fffbeb; --alert-ink:#92400e; }
+  html.dark { --accent:#2dd4bf; --ink:#f5f5f4; --muted:#a8a29e; --bg:#0c0a09; --card:#1c1917; --line:#292524; --tag-bg:#134e4a; --alert-bg:#451a03; --alert-ink:#fcd34d; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; color:var(--ink); background:var(--bg); line-height:1.65; }
+  .topbar { position:sticky; top:0; z-index:10; display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.7rem 1.25rem; background:rgba(255,255,255,.88); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+  html.dark .topbar { background:rgba(28,25,23,.88); }
+  .topbar a.back { color:var(--accent); text-decoration:none; font-weight:700; font-size:.88rem; white-space:nowrap; }
+  .topbar a.back:hover { text-decoration:underline; }
+  .topbar .crumb { font-size:.8rem; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  header { background:linear-gradient(135deg,#0f766e,#0d9488); color:#fff; padding:2.5rem 1.25rem; }
+  header .wrap { max-width:52rem; margin:0 auto; }
+  h1 { font-size:1.75rem; font-weight:800; letter-spacing:-.02em; }
+  header p { margin-top:.35rem; opacity:.92; font-size:.9rem; }
+  main { max-width:52rem; margin:0 auto; padding:2rem 1.25rem 3.5rem; }
+  h2 { font-size:1.05rem; font-weight:700; margin:1.75rem 0 .5rem; color:var(--accent); }
+  p, li { font-size:.92rem; color:var(--muted); }
+  strong { color:var(--ink); }
+  ul { padding-left:1.25rem; margin:.4rem 0; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:.85rem; padding:1.1rem 1.25rem; margin-top:1.25rem; }
+  .tag { display:inline-block; background:var(--tag-bg); color:var(--accent); font-size:.72rem; font-weight:700; border-radius:999px; padding:.15rem .6rem; margin-bottom:.5rem; letter-spacing:.04em; }
+  .alert { border-left:4px solid #f59e0b; background:var(--alert-bg); border-radius:.5rem; padding:.85rem 1rem; margin-top:1.25rem; font-size:.92rem; color:var(--alert-ink); }
+  a { color:var(--accent); }
+  footer { border-top:1px solid var(--line); padding:1.25rem; text-align:center; font-size:.8rem; color:var(--muted); background:var(--card); }
+  footer a { color:var(--accent); text-decoration:none; }
+  footer a:hover { text-decoration:underline; }
+</style>
+</head>
+<body>
+<nav class="topbar" aria-label="Page navigation">
+  <a class="back" href="/">&#8592; Back to SymptoRoute</a>
+  <span class="crumb">Terms of Service</span>
+</nav>
+<header>
+  <div class="wrap">
+    <h1>Terms of Service</h1>
+    <p>SymptoRoute · Last updated: 23 November 2026</p>
+  </div>
+</header>
+<main>
+  <div class="card">
+    <span class="tag">ACADEMIC DEMO PROJECT</span>
+    <p>These terms govern your use of SymptoRoute, an academic demonstration application for AI-assisted symptom routing and doctor-appointment booking. By using the application you accept these terms.</p>
+  </div>
+
+  <div class="alert"><strong>Medical emergency notice:</strong> SymptoRoute is not a medical service. If you believe you are experiencing a medical emergency, call 108 or 112 (India) immediately — do not wait for the application's advice.</div>
+
+  <h2>1. Nature of the service</h2>
+  <p>SymptoRoute is provided for educational and demonstration purposes only. The doctors, availability schedules and consultation fees shown are demonstration catalogue data. The AI symptom checker suggests a specialist to consult; it does not diagnose, treat or prescribe.</p>
+
+  <h2>2. No medical advice</h2>
+  <ul>
+    <li>Output from the symptom checker is a routing suggestion, not a diagnosis.</li>
+    <li>Always confirm health decisions with a qualified healthcare professional.</li>
+    <li>Never delay emergency care because of anything read in this application.</li>
+  </ul>
+
+  <h2>3. Your account</h2>
+  <p>You are responsible for keeping your credentials confidential and for activity under your account. Provide accurate information when registering.</p>
+
+  <h2>4. Appointments and payments</h2>
+  <p>Bookings made in the demonstration are illustrative. Where online payment is activated, it is processed by a third-party payment gateway (Razorpay) under the gateway's own terms; consultation fees, where shown, are demonstrative amounts. See our <a href="/refund-policy">Refund &amp; Cancellation Policy</a>.</p>
+
+  <h2>5. Acceptable use</h2>
+  <ul>
+    <li>Do not attempt to disrupt, overload or gain unauthorised access to the service.</li>
+    <li>Do not submit unlawful content or impersonate others.</li>
+    <li>Do not use the service for any commercial medical purpose.</li>
+  </ul>
+
+  <h2>6. Intellectual property</h2>
+  <p>The application's code and design are part of an academic project. Names and marks of third parties, if any, belong to their respective owners.</p>
+
+  <h2>7. Limitation of liability</h2>
+  <p>To the maximum extent permitted by law, SymptoRoute and its contributors are not liable for any loss or harm arising from use of, or reliance on, this demonstration application — including health decisions made on the basis of its output.</p>
+
+  <h2>8. Availability and changes</h2>
+  <p>The service is provided "as is" and may be modified, suspended or discontinued at any time without notice, as it is an academic demonstration.</p>
+
+  <h2>9. Governing law</h2>
+  <p>These terms are governed by the laws of India, with jurisdiction in Prayagraj, Uttar Pradesh.</p>
+
+  <h2>10. Contact</h2>
+  <p>SymptoRoute Project Lab, Naini, Prayagraj 211010, Uttar Pradesh, India · support@symptoroute.dev</p>
+</main>
+<footer>
+  <a href="/">← Back to SymptoRoute</a> · <a href="/privacy">Privacy Policy</a> · <a href="/refund-policy">Refund &amp; Cancellation Policy</a>
+</footer>
+</body>
+</html>

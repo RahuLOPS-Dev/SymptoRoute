@@ -1,0 +1,15 @@
+skills/
+node_modules/
+.env
+/upload/
+/download/
+.next/
+db/
+dev.log
+server.log
+.deploy-stage/
+agent-ctx/
+tool-results/
+public/docs/
+public/source-backup/
+public/download/

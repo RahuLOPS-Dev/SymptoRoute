@@ -1,0 +1,122 @@
+// Prisma schema for SymptoRoute — MongoDB edition
+// ─────────────────────────────────────────────────────────────────────
+// To switch this project from SQLite to MongoDB:
+//   1. Replace prisma/schema.prisma with this file's contents:
+//        cp prisma/schema.mongodb.prisma prisma/schema.prisma
+//   2. Set your MongoDB connection string in .env:
+//        DATABASE_URL="mongodb+srv://USER:PASSWORD@CLUSTER.mongodb.net/symptoroute?retryWrites=true&w=majority"
+//   3. Push the schema + seed the doctors:
+//        bun run db:push
+//        bun run prisma/scripts/seed.ts
+//
+// Nothing else changes — the API routes use string IDs (cuid) and store the
+// booked-slots map as a JSON-encoded String, both of which MongoDB supports
+// identically. Prisma emulates relations client-side, so the @relation
+// decorators work without changes.
+//
+// Notes:
+//   - Prisma's MongoDB connector does NOT support `prisma migrate`; always
+//     use `bun run db:push` (which is what this project already uses).
+//   - For transactions / atomic slot-locking (a future enhancement) MongoDB
+//     needs a replica set. Atlas free tier is already a replica set; a local
+//     MongoDB must be started with --replSet.
+//   - Atlas: allow your IP in "Network Access" and create a DB user first.
+// ─────────────────────────────────────────────────────────────────────
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String
+  password  String
+  gender    String   @default("Not Selected")
+  dob       String   @default("Not Selected")
+  phone     String   @default("Not Selected")
+  address1  String   @default("")
+  address2  String   @default("")
+  image     String   @default("")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  appointments  Appointment[] @relation("UserAppointments")
+  sessions     Session[]
+  chatMessages ChatMessage[]
+}
+
+model Doctor {
+  id          String   @id @default(cuid())
+  email       String   @unique
+  name        String
+  password    String   @default("symptoroute-demo")
+  speciality  String
+  degree      String
+  experience  Int
+  about       String
+  fees        Int
+  address1    String
+  address2    String
+  image       String
+  available   Boolean  @default(true)
+  // slotsBooked stored as a JSON-encoded String: {"21_8_2026": ["10:00","16:00"]}
+  // Kept as String (rather than Prisma's Json type) so the API routes can
+  // continue to JSON.parse / JSON.stringify it without any code changes.
+  slotsBooked String   @default("{}")
+  createdAt   DateTime @default(now())
+
+  appointments Appointment[] @relation("DoctorAppointments")
+}
+
+model Appointment {
+  id               String   @id @default(cuid())
+  userId           String
+  doctorId         String
+  slotDate         String   // "d_m_yyyy"
+  slotTime         String   // "10:00"
+  amount           Int
+  cancelled        Boolean  @default(false)
+  isCompleted      Boolean  @default(false)
+  // snapshot of user + doctor at booking time
+  userName         String
+  userEmail        String
+  doctorName       String
+  doctorSpeciality String
+  doctorImage      String
+  doctorDegree     String
+  doctorFees       Int
+  doctorAddress1   String
+  doctorAddress2   String
+  createdAt        DateTime @default(now())
+
+  user   User   @relation("UserAppointments", fields: [userId], references: [id])
+  doctor Doctor @relation("DoctorAppointments", fields: [doctorId], references: [id])
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  userId    String
+  token     String   @unique
+  createdAt DateTime @default(now())
+  expiresAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+}
+
+// Persisted symptom-checker conversation history.
+model ChatMessage {
+  id        String   @id @default(cuid())
+  userId    String
+  role      String   // "user" | "ai"
+  text      String   @default("")
+  analysis  String   @default("")  // JSON-encoded SymptomAnalysis (AI messages only)
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
